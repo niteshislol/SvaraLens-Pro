@@ -1,6 +1,5 @@
 # SvaraLens Pro — Indic Speech AI QA & Regression Workbench
 
-[![CI](https://github.com/niteshislol/SvaraLens-Pro/actions/workflows/ci.yml/badge.svg)](https://github.com/niteshislol/SvaraLens-Pro/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Open-source QA workbench for Hindi/Hinglish speech AI.** SvaraLens Pro turns spoken defects in Indic TTS/ASR systems — truncated disclosures, distorted amounts, code-switching glitches, clipping, silence — into SHA-256-anchored Voice Defect Capsules with machine-executable regression assertions. Dual-ASR WER/CER, acoustic DSP checks, human-confirmation workflow, 30-case Hindi/Hinglish corpus, 10 defect categories.
