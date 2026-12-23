@@ -1,10 +1,15 @@
-# SvaraLens Pro: Indic Voice QA Evidence & Regression Workbench
+# SvaraLens Pro — Indic Speech AI QA & Regression Workbench
 
-> **Tagline:** *"Every spoken defect becomes a reproducible test."*  
-> **Positioning:** Bridges the gap between conversational AI text evaluation (Gnani Agentic Evals) and physical Indic speech validation.  
-> **Gnani Models Integrated:** **Gnani Timbre v3.0 & v2.5** (TTS) | **Gnani Prisma v3.0 & v2.5** (Dual-ASR Jury STT).  
-> **API Platform:** Live verified against `https://api.vachana.ai`.  
-> **Test Coverage:** 21/21 Automated Pytest Unit & E2E Tests Passing.
+[![CI](https://github.com/niteshislol/SvaraLens-Pro/actions/workflows/ci.yml/badge.svg)](https://github.com/niteshislol/SvaraLens-Pro/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Open-source QA workbench for Hindi/Hinglish speech AI.** SvaraLens Pro turns spoken defects in Indic TTS/ASR systems — truncated disclosures, distorted amounts, code-switching glitches, clipping, silence — into SHA-256-anchored Voice Defect Capsules with machine-executable regression assertions. Dual-ASR WER/CER, acoustic DSP checks, human-confirmation workflow, 30-case Hindi/Hinglish corpus, 10 defect categories.
+
+> Every spoken defect becomes a reproducible test.
+
+**Quickstart:** Python 3.10+, Node 18+, FFmpeg. Backend: `pip install -r backend/requirements.txt`, copy `.env.example` to `.env`, seed with `PYTHONPATH=backend python3 scripts/demo_data.py`, run `PYTHONPATH=backend uvicorn app.main:app --port 8000`. Frontend: `cd frontend && npm install && npm run build`. Full setup in section 6 below. Tests: `PYTHONPATH=backend pytest backend/tests/ -v`.
+
+**Status:** v0.1.0, actively maintained by its primary maintainer. Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and good-first-issues. Note: `EVALUATION_REPORT.md` is marked invalid pending evaluation-framework rebuild; no benchmark claims are made from it.
 
 ---
 
@@ -114,7 +119,8 @@ SvaraLens connects directly to `https://api.vachana.ai` using API credentials in
 ### 2. Backend Setup
 ```bash
 # Clone and enter repo
-cd SvaraLens
+git clone https://github.com/niteshislol/SvaraLens-Pro.git
+cd SvaraLens-Pro
 
 # Create virtual environment
 python3 -m venv .venv
@@ -186,17 +192,17 @@ backend/tests/test_audio_analysis_abrupt_truncation PASSED               [100%]
 ## 8. Technical Documentation Index
 
 Detailed engineering documentation is located in the `docs/` directory:
-- [IMPLEMENTATION_AUDIT.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/IMPLEMENTATION_AUDIT.md): Complete module-by-module audit and verification matrix.
-- [ARCHITECTURE.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/ARCHITECTURE.md): Component diagrams, data flows, and layer responsibilities.
-- [API_DOCUMENTATION.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/API_DOCUMENTATION.md): Complete OpenAPI endpoint reference with request/response schemas.
-- [DATABASE_SCHEMA.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/DATABASE_SCHEMA.md): Entity relationship model, field definitions, and SQLite-to-PostgreSQL mapping.
-- [GNANI_INTEGRATION.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/GNANI_INTEGRATION.md): Timbre & Prisma models, endpoints, headers, and retry strategies.
-- [AUDIO_ANALYSIS.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/AUDIO_ANALYSIS.md): DSP framing algorithms, tail energy calculations, and corroboration matrices.
-- [CAPSULE_WORKFLOW.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/CAPSULE_WORKFLOW.md): Defect-to-regression lifecycle, SHA-256 byte digests, and 10 assertion templates.
-- [TESTING.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/TESTING.md): Testing strategy, coverage details, and CI/CD commands.
-- [RENDER_DEPLOYMENT_GUIDE.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/RENDER_DEPLOYMENT_GUIDE.md): 3-minute step-by-step guide to deploying SvaraLens live on Render with Docker or Blueprints.
-- [DEPLOYMENT.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/DEPLOYMENT.md): Local, Docker, and production single-server deployment procedures.
-- [KNOWN_LIMITATIONS.md](file:///Users/niteshislol/ANTIGRAVITYCODE/SvaraLens/docs/KNOWN_LIMITATIONS.md): Operational boundaries, rate limits, and subjective prosody handling.
+- [IMPLEMENTATION_AUDIT.md](docs/IMPLEMENTATION_AUDIT.md): Complete module-by-module audit and verification matrix.
+- [ARCHITECTURE.md](docs/ARCHITECTURE.md): Component diagrams, data flows, and layer responsibilities.
+- [API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md): Complete OpenAPI endpoint reference with request/response schemas.
+- [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md): Entity relationship model, field definitions, and SQLite-to-PostgreSQL mapping.
+- [GNANI_INTEGRATION.md](docs/GNANI_INTEGRATION.md): Timbre & Prisma models, endpoints, headers, and retry strategies.
+- [AUDIO_ANALYSIS.md](docs/AUDIO_ANALYSIS.md): DSP framing algorithms, tail energy calculations, and corroboration matrices.
+- [CAPSULE_WORKFLOW.md](docs/CAPSULE_WORKFLOW.md): Defect-to-regression lifecycle, SHA-256 byte digests, and 10 assertion templates.
+- [TESTING.md](docs/TESTING.md): Testing strategy, coverage details, and CI/CD commands.
+- [RENDER_DEPLOYMENT_GUIDE.md](docs/RENDER_DEPLOYMENT_GUIDE.md): 3-minute step-by-step guide to deploying SvaraLens live on Render with Docker or Blueprints.
+- [DEPLOYMENT.md](docs/DEPLOYMENT.md): Local, Docker, and production single-server deployment procedures.
+- [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md): Operational boundaries, rate limits, and subjective prosody handling.
 
 ---
 
@@ -205,3 +211,12 @@ Detailed engineering documentation is located in the `docs/` directory:
 - **Zero Fabricated Data:** Real byte hashes, real audio waveforms, and real API calls.
 - **Privacy First:** Only synthetic evaluation scripts are used. No customer PII, Aadhaar, PAN, phone numbers, or account credentials are stored or processed.
 - **Epistemic Discipline:** Clear separation between objective physical measurements and subjective human listener judgment.
+
+
+---
+
+## 10. Contributing & Licence
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), check open issues (especially `good first issue`), and run the backend test suite before opening a pull request.
+
+Licensed under the [MIT Licence](LICENSE).
